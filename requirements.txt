@@ -1,0 +1,6 @@
+earthengine-api>=0.1.370
+geemap>=0.28.0
+folium>=0.14.0
+pandas>=1.5.0
+numpy>=1.23.0
+matplotlib>=3.6.0
