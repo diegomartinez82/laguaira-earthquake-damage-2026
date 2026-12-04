@@ -2,7 +2,7 @@
 
 **Control de ruido y validación edificio por edificio tras el terremoto de 2026 en La Guaira, Venezuela**
 
-Diego Camilo Martínez · Artículo versión 1.0 · Código v2 · diciembre de 2026 · Preprint no arbitrado
+Diego Camilo Martínez ([ORCID 0000-0001-8382-2293](https://orcid.org/0000-0001-8382-2293)) · Artículo versión 1.0 · Código v2 · diciembre de 2026 · Preprint no arbitrado
 
 📄 Artículo completo: [`docs/Martinez_2026_danos_sismicos_La_Guaira.pdf`](docs/Martinez_2026_danos_sismicos_La_Guaira.pdf)
 
