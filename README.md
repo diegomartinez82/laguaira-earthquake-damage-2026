@@ -4,7 +4,7 @@
 
 Diego Camilo Martínez ([ORCID 0000-0001-8382-2293](https://orcid.org/0000-0001-8382-2293)) · Artículo versión 1.0 · Código v2 · diciembre de 2026 · Preprint no arbitrado
 
-📄 Artículo completo: [`docs/Martinez_2026_danos_sismicos_La_Guaira.pdf`](docs/Martinez_2026_danos_sismicos_La_Guaira.pdf)
+📄 Artículo completo: [`docs/Martinez_2026_danos_sismicos_La_Guaira.pdf`](docs/Martinez_2026_danos_sismicos_La_Guaira.pdf) · DOI: [10.5281/zenodo.24837827](https://doi.org/10.5281/zenodo.24837827)
 
 ---
 
@@ -54,7 +54,7 @@ Las cifras oficiales de víctimas y daños de este evento no han sido verificada
 
 ## Cita
 
-Martínez, D. C. (2026). ¿Cuánto daño ven realmente los satélites gratuitos? Control de ruido y validación edificio por edificio tras el terremoto de 2026 en La Guaira, Venezuela. Preprint, versión 1.0.
+Martínez, D. C. (2026). ¿Cuánto daño ven realmente los satélites gratuitos? Control de ruido y validación edificio por edificio tras el terremoto de 2026 en La Guaira, Venezuela (versión 1.0) [Preprint]. Zenodo. https://doi.org/10.5281/zenodo.24837827
 
 ## Licencia
 
