@@ -1,70 +1,61 @@
-# Evaluación Multisensor de Daños Sísmicos — Venezuela 2026
+# ¿Cuánto daño ven realmente los satélites gratuitos?
 
-[![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://python.org)
-[![GEE](https://img.shields.io/badge/Google%20Earth%20Engine-API-green.svg)](https://earthengine.google.com)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+**Control de ruido y validación edificio por edificio tras el terremoto de 2026 en La Guaira, Venezuela**
 
-## Descripción
+Diego Camilo Martínez · Artículo versión 1.0 · Código v2 · diciembre de 2026 · Preprint no arbitrado
 
-Script reproducible para la detección y cuantificación de daños urbanos
-post-sísmicos mediante análisis integrado Sentinel-1 SAR y Sentinel-2 MSI
-en Google Earth Engine Python API.
+📄 Artículo completo: [`docs/Martinez_2026_danos_sismicos_La_Guaira.pdf`](docs/Martinez_2026_danos_sismicos_La_Guaira.pdf)
 
-Aplicado al doble terremoto Mw 7.2-7.5 del 24 de junio de 2026,
-estado La Guaira, Venezuela.
+---
 
-## Metodología
+## Resumen
 
-    Sentinel-1 SAR           Sentinel-2 MSI
-    (día +1, multiórbita)    (días +3, +23, +28)
-            │                        │
-            ▼                        ▼
-    SAR Change Detection      Índices espectrales
-    Índice de Daño (DI)      dNDBI, dNDVI, DBI
-            │                        │
-            └──────────┬─────────────┘
-                       ▼
-              Fusión SAR + S2
-              5 niveles D0-D4
+El 24 de junio de 2026 un doblete sísmico (Mw 7,2 y 7,5) afectó la costa central de Venezuela. Este repositorio contiene el código y los datos derivados con los que se evalúa qué parte del daño en edificios de la franja costera del estado La Guaira (Maiquetía, Catia La Mar y La Guaira–Caraballeda) puede detectarse con **Sentinel-1** y **Sentinel-2**, usando un protocolo con **control de ruido** y una **validación edificio por edificio** frente a la cartografía de daños de **Copernicus EMS (EMSR884)**.
 
-## Resultados principales
+Resultados principales:
 
-| Método                     | Área afectada | % urbano |
-|----------------------------|--------------|----------|
-| SAR change detection       | 521 ha       | 11.1%    |
-| Análisis óptico S2 (d+28)  | 1.671 ha     | 35.6%    |
-| Fusión SAR+S2 D1-D4        | 2.030 ha     | 43.3%    |
-| Alta confianza D3+D4       | 220 ha       | 4.7%     |
+| | Sentinel-1 (día +1) | Sentinel-2 (día +28) |
+|---|---|---|
+| Edificios destruidos detectados | 39,3 % | 24,5 % |
+| Edificios sin daño marcados (falsas alarmas) | 4,8 % | 4,0 % |
+| AUC, destruidos frente a sin daño | 0,69 (pareada; IC 95 %: 0,66–0,72) | 0,74 (0,71–0,76) |
 
-## Instalación
+- Los edificios marcados por **ambos sensores** tienen una precisión del 34 %, frente a una prevalencia del 1,8 %.
+- Sin control de ruido, los umbrales por percentiles del propio evento **sobreestiman el área dañada unas 50 veces**.
 
-```bash
-pip install earthengine-api geemap folium pandas numpy matplotlib
+## Estructura
+
+```
+├── notebooks/
+│   └── danos_sismicos_LaGuaira_v2.ipynb   Análisis completo (celdas 0–6)
+├── data/
+│   ├── validacion_EMSR884_AOI12.csv        Valores SAR y S2 por edificio + grado de daño EMS
+│   ├── EMSR884_AOI12_puntos_dano.csv       Puntos de daño de Copernicus EMS (AOI 12)
+│   └── EMSR884_AOI12_area_analizada.geojson  Área analizada por EMS
+├── figuras/                                Figuras 1–4 y tabla de AUC del artículo
+├── docs/                                   Artículo en PDF
+└── requirements.txt
 ```
 
-## Uso
+## Cómo reproducir
 
-```python
-# 1. Cambiar GEE_PROJECT en la línea de configuración
-# 2. Ejecutar:
-python earthquake_damage_detection.py
+1. Abre `notebooks/danos_sismicos_LaGuaira_v2.ipynb` en Google Colab (o en Jupyter).
+2. En la celda 0, cambia `project=` por tu proyecto de Google Earth Engine.
+3. Ejecuta las celdas en orden (0 → 6). Las celdas 0 a 5 usan Earth Engine; la celda 6 solo necesita `data/validacion_EMSR884_AOI12.csv` y puede ejecutarse por separado para reproducir las tablas y figuras del artículo.
 
-# O generar archivos del repositorio primero:
-from earthquake_damage_detection import generar_archivos_repositorio
-generar_archivos_repositorio()
-```
+## Datos de terceros
 
-## Citar este trabajo
+- **Sentinel-1 y Sentinel-2** (Copernicus / ESA), **Open Buildings v3** (Google) y **GHS-BUILT-S R2023A** (JRC), vía Google Earth Engine.
+- **Copernicus EMS, activación EMSR884**, AOI 12, *Grading Monitoring 1* v2 — © Unión Europea, Copernicus Emergency Management Service. Los archivos de `data/` derivados de EMS se redistribuyen con fines de investigación citando la fuente: <https://mapping.emergency.copernicus.eu/activations/EMSR884/>.
 
-    Martínez, D.C. & Camacho, R.A. (2026). Evaluación multisensor de daños
-    urbanos tras el doble terremoto del norte de Venezuela (Mw 7.2-7.5,
-    24 jun 2026). Nota Técnica de Respuesta Rápida.
+## Nota sobre cifras oficiales
 
-## Autores
+Las cifras oficiales de víctimas y daños de este evento no han sido verificadas de forma independiente y no se usan como referencia. La validación se apoya exclusivamente en la cartografía de Copernicus EMS.
 
-- MSc. Diego Camilo Martínez — Geólogo, Esp. Teledetección y SIG
-- Mg. Raúl Alfonso Camacho — Especialista en Estadística
+## Cita
+
+Martínez, D. C. (2026). ¿Cuánto daño ven realmente los satélites gratuitos? Control de ruido y validación edificio por edificio tras el terremoto de 2026 en La Guaira, Venezuela. Preprint, versión 1.0.
 
 ## Licencia
 
-MIT License — uso libre con atribución.
+Código bajo licencia MIT. Texto, figuras y datos derivados bajo CC BY 4.0, salvo los datos de terceros, que conservan sus licencias originales.
